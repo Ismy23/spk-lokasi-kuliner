@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Mode Pengguna{% endblock %}
+{% block content %}
+<h1 class="h4 mb-1">Cek Kelayakan Lokasi Jualan</h1>
+<p class="text-muted">Isi kondisi titik yang ingin Anda pakai berjualan. Anda tidak perlu mengisi bobot.</p>
+{% if not m %}
+  <div class="alert alert-warning">Model belum tersedia. Admin perlu menjalankan Perhitungan WP lalu Latih Model.</div>
+{% else %}
+  {% if perlu_latih_ulang %}
+    <div class="alert alert-warning">Kriteria sudah berubah sejak model dilatih. Admin perlu melatih ulang model.</div>
+  {% endif %}
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <form method="post" class="card card-body">
+        {% for f in isian %}
+          {% set cur = nilai.get(f.id_kriteria) if nilai else none %}
+          <div class="mb-3">
+            <label class="form-label"><b>{{ f.kode }}</b> {{ f.nama_kriteria }}</label>
+            {% if f.skala %}
+              <select name="k_{{ f.id_kriteria }}" class="form-select" required>
+                <option value="">- pilih kondisi -</option>
+                {% for s in f.skala %}
+                  <option value="{{ s.nilai }}" {% if cur is not none and cur == (s.nilai|float) %}selected{% endif %}>{{ s.keterangan }}</option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <input name="k_{{ f.id_kriteria }}" type="number" step="0.01" min="0.01" class="form-control" required
+                     value="{{ '%g' % cur if cur is not none else '' }}" placeholder="{{ f.satuan or '' }}">
+            {% endif %}
+          </div>
+        {% endfor %}
+        <button class="btn btn-success">Cek kelayakan</button>
+      </form>
+    </div>
+    <div class="col-lg-5">
+      {% if hasil %}
+        <div class="card text-center border-{{ 'success' if hasil.urutan == 1 else ('primary' if hasil.urutan == 2 else 'danger') }}">
+          <div class="card-body">
+            <p class="mb-1 text-muted">Hasil prediksi</p>
+            <p class="display-6 mb-0">{{ hasil.nama_label }}</p>
+          </div>
+        </div>
+      {% endif %}
+      <p class="small text-muted mt-3">Model: {{ m.algoritma }} (split {{ m.rasio_split }}, F1 rata-rata {{ m.f1_rata|angka(3) }}).</p>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Keputusan Narasumber{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Keputusan Manual Narasumber ({{ data|length }} titik)</h1>
+<p class="text-muted">Isi keputusan narasumber <b>sebelum</b> ia melihat hasil WP atau prediksi model. Minimal 10 titik.</p>
+<div class="row g-4">
+  <div class="col-md-8">
+    <table class="table table-striped table-sm bg-white">
+      <thead><tr><th>Kode</th><th>Lokasi</th><th>Keputusan</th><th>Alasan</th><th>Tanggal</th><th></th></tr></thead>
+      <tbody>
+      {% for d in data %}
+        <tr><td>{{ d.kode_lokasi }}</td><td>{{ d.nama_lokasi }}</td><td>{{ d.nama_label }}</td>
+          <td>{{ d.alasan or '-' }}</td><td>{{ d.tanggal }}</td>
+          <td><form method="post" action="{{ url_for('lokasi.narasumber_hapus', id_pn=d.id_pn) }}">
+            <button class="btn btn-sm btn-outline-danger">Hapus</button></form></td></tr>
+      {% else %}
+        <tr><td colspan="6" class="text-muted">Belum ada keputusan narasumber.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="col-md-4">
+    <form method="post" class="card card-body">
+      <h2 class="h6">Tambah / ubah keputusan</h2>
+      <div class="mb-2"><label class="form-label">Lokasi</label>
+        <select name="id_lokasi" class="form-select" required>
+          {% for l in lokasi %}<option value="{{ l.id_lokasi }}">{{ l.kode_lokasi }} - {{ l.nama_lokasi }}</option>{% endfor %}
+        </select></div>
+      <div class="mb-2"><label class="form-label">Keputusan narasumber</label>
+        <select name="id_label" class="form-select" required>
+          {% for lb in labels %}<option value="{{ lb.id_label }}">{{ lb.nama_label }}</option>{% endfor %}
+        </select></div>
+      <div class="mb-2"><label class="form-label">Alasan narasumber</label>
+        <textarea name="alasan" class="form-control" rows="2"></textarea></div>
+      <div class="mb-3"><label class="form-label">Tanggal</label>
+        <input name="tanggal" type="date" class="form-control" value="{{ today }}"></div>
+      <button class="btn btn-primary">Simpan</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

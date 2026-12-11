@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Perbandingan Narasumber{% endblock %}
+{% block content %}
+<a href="{{ url_for('evaluasi.index') }}">&larr; Evaluasi</a>
+<h1 class="h4 my-3">Keputusan Narasumber vs Sistem ({{ baris|length }} titik)</h1>
+{% if baris|length < 10 %}<div class="alert alert-warning">Ketentuan tugas: minimal 10 titik dinilai manual oleh narasumber.</div>{% endif %}
+<div class="row g-3 mb-3">
+  <div class="col-md-6"><div class="card card-body">
+    <div class="text-muted small">Sesuai dengan prediksi model {% if m %}({{ m.algoritma }} {{ m.rasio_split }}){% endif %}</div>
+    <div class="h4 mb-0">{{ cocok_model }} / {{ n_model }}
+      {% if n_model %}<small class="text-muted">({{ (100 * cocok_model / n_model)|round(1) }}%)</small>{% endif %}</div>
+  </div></div>
+  <div class="col-md-6"><div class="card card-body">
+    <div class="text-muted small">Sesuai dengan label WP (perhitungan terakhir)</div>
+    <div class="h4 mb-0">{{ cocok_wp }} / {{ n_wp }}
+      {% if n_wp %}<small class="text-muted">({{ (100 * cocok_wp / n_wp)|round(1) }}%)</small>{% endif %}</div>
+  </div></div>
+</div>
+<table class="table table-striped table-sm bg-white">
+  <thead><tr><th>Kode</th><th>Lokasi</th><th>Keputusan narasumber</th><th>Label WP</th><th>Prediksi model</th>
+    <th>Sesuai (model)?</th><th>Alasan narasumber</th></tr></thead>
+  <tbody>
+  {% for b in baris %}
+    <tr><td>{{ b.kode_lokasi }}</td><td>{{ b.nama_lokasi }}</td><td>{{ b.keputusan }}</td><td>{{ b.label_wp }}</td>
+      <td>{{ b.label_model }}</td>
+      <td>{% if b.sesuai_model is none %}-{% elif b.sesuai_model %}<span class="text-success">Ya</span>{% else %}<span class="text-danger">Tidak</span>{% endif %}</td>
+      <td class="small">{{ b.alasan or '-' }}</td></tr>
+  {% else %}
+    <tr><td colspan="7" class="text-muted">Belum ada keputusan narasumber. Isi di menu Keputusan Narasumber.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

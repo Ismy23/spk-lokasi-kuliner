@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Evaluasi Model #{{ m.id_model }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('evaluasi.index') }}">&larr; Evaluasi</a>
+<h1 class="h4 my-3">{{ m.algoritma }} &middot; split {{ m.rasio_split }} &middot; random_state {{ m.random_state }}</h1>
+<p>Akurasi: <b>{{ m.akurasi|angka(4) }}</b>
+  {% if n_train %} &middot; data latih {{ n_train }}, data uji {{ n_test }}{% endif %}</p>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <h2 class="h6">Confusion matrix (baris = aktual, kolom = prediksi)</h2>
+    {% if cm %}
+    <table class="table table-bordered bg-white cm">
+      <thead><tr><th></th>{% for n in nama_label %}<th>{{ n }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for row in cm %}
+        <tr><th class="text-start">{{ nama_label[loop.index0] }}</th>
+          {% set i = loop.index0 %}
+          {% for v in row %}<td class="{{ 'table-success fw-bold' if loop.index0 == i else '' }}">{{ v }}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="text-muted">File model tidak ditemukan.</p>{% endif %}
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h6">Metrik per kelas</h2>
+    <table class="table table-striped bg-white">
+      <thead><tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support</th></tr></thead>
+      <tbody>
+      {% for e in per_kelas %}
+        <tr><td>{{ e.nama_label }}</td><td>{{ e.nilai_precision|angka(4) }}</td><td>{{ e.recall|angka(4) }}</td>
+          <td>{{ e.f1_score|angka(4) }}</td><td>{{ e.support }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+kode_lokasi,nama_lokasi,tipe_lokasi,C1_jarak_gerbang_m,C2_jenis_jalan,C3_orang_lewat_per_10_menit,C3_skala,C4_dekat_titik_ramai,C5_jumlah_pesaing,C5_skala,C6_keamanan
+L01,Depan gerbang kampus 1 (simulasi),Depan gerbang kampus,45,4,135,5,3,9,5,4
+L02,Jalan lingkungan kos 1 (simulasi),Jalan lingkungan kos,380,3,56,3,1,3,3,3
+L03,Jalan lingkungan kos 2 (simulasi),Jalan lingkungan kos,210,3,26,2,3,3,3,4
+L04,Jalan lingkungan kos 3 (simulasi),Jalan lingkungan kos,265,3,36,2,2,2,2,5
+L05,Jalan lingkungan kos 4 (simulasi),Jalan lingkungan kos,190,3,41,3,2,0,1,4
+L06,Depan gerbang kampus 2 (simulasi),Depan gerbang kampus,55,5,109,5,4,4,3,3
+L07,Depan minimarket/perempatan 1 (simulasi),Depan minimarket/perempatan,330,4,82,5,5,6,4,4
+L08,Jalan lingkungan kos 5 (simulasi),Jalan lingkungan kos,565,3,58,3,3,3,3,4
+L09,Gang kos mahasiswa 1 (simulasi),Gang kos mahasiswa,540,1,40,2,1,2,2,4
+L10,Gang kos mahasiswa 2 (simulasi),Gang kos mahasiswa,780,1,43,3,2,2,2,5
+L11,Depan gerbang kampus 3 (simulasi),Depan gerbang kampus,70,5,85,5,5,9,5,3
+L12,Gang kos mahasiswa 3 (simulasi),Gang kos mahasiswa,775,2,44,3,2,1,2,5
+L13,Gang kos mahasiswa 4 (simulasi),Gang kos mahasiswa,440,2,22,2,1,1,2,4
+L14,Depan gerbang kampus 4 (simulasi),Depan gerbang kampus,70,5,128,5,4,10,5,2
+L15,Pinggir jalan utama 1 (simulasi),Pinggir jalan utama,235,5,105,5,4,5,4,4
+L16,Area perumahan warga 1 (simulasi),Area perumahan warga,1350,2,13,1,2,1,2,5
+L17,Depan minimarket/perempatan 2 (simulasi),Depan minimarket/perempatan,585,3,72,4,5,5,4,4
+L18,Depan minimarket/perempatan 3 (simulasi),Depan minimarket/perempatan,240,3,99,5,5,5,4,3
+L19,Depan gerbang kampus 5 (simulasi),Depan gerbang kampus,40,4,139,5,5,10,5,2
+L20,Pinggir jalan utama 2 (simulasi),Pinggir jalan utama,280,5,109,5,2,4,3,2
+L21,Pinggir jalan utama 3 (simulasi),Pinggir jalan utama,265,4,102,5,4,7,5,2
+L22,Depan minimarket/perempatan 4 (simulasi),Depan minimarket/perempatan,210,4,83,5,5,6,4,4
+L23,Jalan lingkungan kos 6 (simulasi),Jalan lingkungan kos,665,3,57,3,2,2,2,3
+L24,Jalan lingkungan kos 7 (simulasi),Jalan lingkungan kos,260,3,20,1,1,0,1,3
+L25,Gang kos mahasiswa 5 (simulasi),Gang kos mahasiswa,590,2,11,1,2,0,1,5
+L26,Depan minimarket/perempatan 5 (simulasi),Depan minimarket/perempatan,560,5,76,4,5,5,4,3
+L27,Jalan lingkungan kos 8 (simulasi),Jalan lingkungan kos,265,3,59,3,3,2,2,3
+L28,Jalan lingkungan kos 9 (simulasi),Jalan lingkungan kos,190,3,45,3,3,0,1,3
+L29,Depan gerbang kampus 6 (simulasi),Depan gerbang kampus,50,4,76,4,4,7,5,4
+L30,Jalan lingkungan kos 10 (simulasi),Jalan lingkungan kos,160,3,61,4,1,1,2,5
+L31,Gang kos mahasiswa 6 (simulasi),Gang kos mahasiswa,435,2,37,2,1,2,2,5
+L32,Pinggir jalan utama 4 (simulasi),Pinggir jalan utama,190,5,73,4,3,5,4,3
+L33,Depan minimarket/perempatan 6 (simulasi),Depan minimarket/perempatan,295,3,75,4,5,5,4,3
+L34,Gang kos mahasiswa 7 (simulasi),Gang kos mahasiswa,340,2,15,1,2,1,2,4
+L35,Area perumahan warga 2 (simulasi),Area perumahan warga,915,2,8,1,1,1,2,5
+L36,Jalan lingkungan kos 11 (simulasi),Jalan lingkungan kos,460,3,33,2,3,2,2,5
+L37,Depan gerbang kampus 7 (simulasi),Depan gerbang kampus,65,4,82,5,3,7,5,4
+L38,Depan gerbang kampus 8 (simulasi),Depan gerbang kampus,35,4,93,5,5,9,5,3
+L39,Pinggir jalan utama 5 (simulasi),Pinggir jalan utama,350,4,77,4,3,4,3,3
+L40,Depan gerbang kampus 9 (simulasi),Depan gerbang kampus,40,4,102,5,3,7,5,2
+L41,Pinggir jalan utama 6 (simulasi),Pinggir jalan utama,180,5,52,3,3,7,5,3
+L42,Jalan lingkungan kos 12 (simulasi),Jalan lingkungan kos,510,3,59,3,2,0,1,5
+L43,Pinggir jalan utama 7 (simulasi),Pinggir jalan utama,230,5,55,3,4,7,5,4
+L44,Area perumahan warga 3 (simulasi),Area perumahan warga,825,2,12,1,2,1,2,4
+L45,Pinggir jalan utama 8 (simulasi),Pinggir jalan utama,185,5,55,3,3,4,3,4
+L46,Area perumahan warga 4 (simulasi),Area perumahan warga,1090,2,13,1,1,0,1,4
+L47,Jalan lingkungan kos 13 (simulasi),Jalan lingkungan kos,215,3,28,2,1,2,2,4
+L48,Jalan lingkungan kos 14 (simulasi),Jalan lingkungan kos,345,3,44,3,2,3,3,5
+L49,Pinggir jalan utama 9 (simulasi),Pinggir jalan utama,120,5,109,5,3,2,2,2
+L50,Pinggir jalan utama 10 (simulasi),Pinggir jalan utama,85,5,109,5,3,5,4,3
+L51,Depan gerbang kampus 10 (simulasi),Depan gerbang kampus,55,4,81,5,5,10,5,2
+L52,Jalan lingkungan kos 15 (simulasi),Jalan lingkungan kos,680,3,52,3,3,2,2,5
+L53,Gang kos mahasiswa 8 (simulasi),Gang kos mahasiswa,390,1,10,1,2,2,2,4
+L54,Area perumahan warga 5 (simulasi),Area perumahan warga,1210,3,7,1,1,1,2,5
+L55,Pinggir jalan utama 11 (simulasi),Pinggir jalan utama,145,5,85,5,4,5,4,3
+L56,Area perumahan warga 6 (simulasi),Area perumahan warga,1205,2,12,1,2,0,1,4
+L57,Depan minimarket/perempatan 7 (simulasi),Depan minimarket/perempatan,150,5,67,4,5,6,4,3
+L58,Jalan lingkungan kos 16 (simulasi),Jalan lingkungan kos,195,3,43,3,3,2,2,5
+L59,Depan gerbang kampus 11 (simulasi),Depan gerbang kampus,75,5,138,5,5,5,4,2
+L60,Area perumahan warga 7 (simulasi),Area perumahan warga,945,2,19,1,1,0,1,4
+L61,Gang kos mahasiswa 9 (simulasi),Gang kos mahasiswa,400,1,26,2,1,1,2,4
+L62,Area perumahan warga 8 (simulasi),Area perumahan warga,865,2,12,1,2,1,2,4
+L63,Area perumahan warga 9 (simulasi),Area perumahan warga,1165,3,22,2,2,1,2,4
+L64,Gang kos mahasiswa 10 (simulasi),Gang kos mahasiswa,220,1,30,2,1,2,2,4
+L65,Area perumahan warga 10 (simulasi),Area perumahan warga,1065,3,25,2,1,0,1,5

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Riwayat Prediksi{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Riwayat Prediksi Mode Pengguna</h1>
+<table class="table table-striped table-sm bg-white">
+  <thead><tr><th>#</th><th>Waktu</th><th>Input</th><th>Hasil</th><th>Model</th></tr></thead>
+  <tbody>
+  {% for d in data %}
+    <tr><td>{{ d.id_prediksi }}</td><td>{{ d.waktu_prediksi }}</td><td class="small">{{ detail.get(d.id_prediksi, [])|join(', ') }}</td>
+      <td>{{ d.nama_label }}</td><td>{{ d.algoritma }} {{ d.rasio_split }}</td></tr>
+  {% else %}
+    <tr><td colspan="5" class="text-muted">Belum ada prediksi.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

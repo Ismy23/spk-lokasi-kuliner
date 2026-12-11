@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Data Lokasi{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Data Lokasi ({{ lokasi|length }} titik, {{ lengkap }} lengkap)</h1>
+  <div>
+    <a class="btn btn-outline-primary" href="{{ url_for('lokasi.impor') }}">Impor CSV</a>
+    <a class="btn btn-primary" href="{{ url_for('lokasi.lokasi_form') }}">+ Tambah Lokasi</a>
+  </div>
+</div>
+<table class="table table-striped table-sm bg-white">
+  <thead><tr><th>Kode</th><th>Nama lokasi</th><th>Foto</th><th>Waktu survei</th><th>Surveyor</th>
+    <th>Penilaian</th><th></th></tr></thead>
+  <tbody>
+  {% for l in lokasi %}
+    <tr>
+      <td><b>{{ l.kode_lokasi }}</b></td><td>{{ l.nama_lokasi }}</td>
+      <td>{% if l.foto %}<img class="foto-thumb" src="{{ url_for('uploaded_file', filename=l.foto) }}" alt="foto">{% else %}-{% endif %}</td>
+      <td>{{ l.waktu_survei or '-' }}</td><td>{{ l.surveyor or '-' }}</td>
+      <td>{% if l.terisi >= jml_kriteria %}<span class="badge bg-success">lengkap</span>
+          {% else %}<span class="badge bg-warning text-dark">{{ l.terisi }}/{{ jml_kriteria }}</span>{% endif %}</td>
+      <td class="text-end text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('lokasi.penilaian_form', id_lokasi=l.id_lokasi) }}">Nilai</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('lokasi.lokasi_form', id_lokasi=l.id_lokasi) }}">Edit</a>
+        <form method="post" action="{{ url_for('lokasi.lokasi_hapus', id_lokasi=l.id_lokasi) }}" class="d-inline"
+              onsubmit="return confirm('Hapus lokasi ini?')"><button class="btn btn-sm btn-outline-danger">Hapus</button></form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="text-muted">Belum ada lokasi. Tambah manual atau impor CSV.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Impor CSV{% endblock %}
+{% block content %}
+<a href="{{ url_for('lokasi.lokasi_list') }}">&larr; Data lokasi</a>
+<h1 class="h4 my-3">Impor Data Lokasi dari CSV</h1>
+<div class="row g-4">
+  <div class="col-md-6">
+    <form method="post" enctype="multipart/form-data" class="card card-body">
+      <div class="mb-3"><label class="form-label">File CSV</label>
+        <input name="file" type="file" accept=".csv" class="form-control" required></div>
+      <button class="btn btn-primary">Impor</button>
+      <p class="small text-muted mt-3 mb-0">Lokasi dengan kode yang sudah ada akan diperbarui, bukan diduplikasi.</p>
+    </form>
+  </div>
+  <div class="col-md-6">
+    <div class="card card-body">
+      <h2 class="h6">Format kolom</h2>
+      <ul class="small mb-2">
+        <li>Wajib: <code>kode_lokasi</code>, <code>nama_lokasi</code></li>
+        <li>Opsional: <code>latitude</code>, <code>longitude</code>, <code>waktu_survei</code></li>
+        <li>Satu kolom per kriteria. Sistem mencari <code>KODE_skala</code>, lalu <code>KODE</code>, lalu kolom yang diawali <code>KODE_</code>.
+          Angka mentah pada kriteria skala dikonversi memakai batas di tabel skala.</li>
+      </ul>
+      <table class="table table-sm mb-0"><thead><tr><th>Kode</th><th>Kriteria</th><th>Input</th></tr></thead>
+        <tbody>{% for k in kriteria %}<tr><td>{{ k.kode }}</td><td>{{ k.nama_kriteria }}</td><td>{{ k.tipe_input }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

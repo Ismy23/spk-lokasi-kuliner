@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Evaluasi Model{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Evaluasi dan Perbandingan Model</h1>
+  <a class="btn btn-outline-primary" href="{{ url_for('evaluasi.narasumber') }}">Bandingkan dengan narasumber</a>
+</div>
+<table class="table table-striped bg-white">
+  <thead><tr><th>#</th><th>Algoritma</th><th>Split</th><th>random_state</th><th>Akurasi</th>
+    <th>Precision rata-rata</th><th>Recall rata-rata</th><th>F1 rata-rata</th><th></th></tr></thead>
+  <tbody>
+  {% for m in models %}
+    <tr class="{{ 'table-success' if m.id_model == id_terbaik else '' }}">
+      <td>{{ m.id_model }}</td><td>{{ m.algoritma }}{% if m.id_model == id_terbaik %} <span class="badge bg-success">dipakai mode pengguna</span>{% endif %}</td>
+      <td>{{ m.rasio_split }}</td><td>{{ m.random_state }}</td><td>{{ m.akurasi|angka(4) }}</td>
+      <td>{{ m.p_rata|angka(4) }}</td><td>{{ m.r_rata|angka(4) }}</td><td><b>{{ m.f1_rata|angka(4) }}</b></td>
+      <td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('evaluasi.detail', id_model=m.id_model) }}">Detail</a></td></tr>
+  {% else %}
+    <tr><td colspan="9" class="text-muted">Belum ada model yang dilatih.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="small text-muted">Model dengan F1 rata-rata (macro) tertinggi otomatis dipakai di mode pengguna.</p>
+{% endblock %}

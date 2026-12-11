@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Kriteria{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Kriteria dan Bobot</h1>
+  <a class="btn btn-primary" href="{{ url_for('master.kriteria_form') }}">+ Tambah Kriteria</a>
+</div>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Kode</th><th>Nama</th><th>Jenis</th><th>Bobot (W)</th><th>w = W/&Sigma;W</th>
+    <th>Satuan</th><th>Input</th><th>Skala</th><th></th></tr></thead>
+  <tbody>
+  {% for k in kriteria %}
+    <tr>
+      <td><b>{{ k.kode }}</b></td><td>{{ k.nama_kriteria }}</td>
+      <td><span class="badge {{ 'bg-success' if k.jenis == 'benefit' else 'bg-warning text-dark' }}">{{ k.jenis }}</span></td>
+      <td>{{ '%g' % k.bobot }}</td>
+      <td>{{ ((k.bobot|float) / total_bobot)|angka(4) if total_bobot else '-' }}</td>
+      <td>{{ k.satuan or '-' }}</td><td>{{ k.tipe_input }}</td>
+      <td>{% if k.tipe_input == 'skala' %}<a href="{{ url_for('master.skala_list', id_kriteria=k.id_kriteria) }}">{{ k.jml_skala }} tingkat</a>{% else %}-{% endif %}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('master.kriteria_form', id_kriteria=k.id_kriteria) }}">Edit</a>
+        <form method="post" action="{{ url_for('master.kriteria_hapus', id_kriteria=k.id_kriteria) }}" class="d-inline"
+              onsubmit="return confirm('Hapus kriteria beserta semua nilainya?')">
+          <button class="btn btn-sm btn-outline-danger">Hapus</button></form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th colspan="3">Total</th><th>{{ '%g' % total_bobot }}</th><th>1.0000</th><th colspan="4"></th></tr></tfoot>
+</table>
+<p class="text-muted small">Kriteria <i>cost</i> dipangkatkan dengan bobot negatif pada perhitungan WP.
+  Setelah bobot atau kriteria diubah, jalankan ulang Perhitungan WP lalu latih ulang model.</p>
+{% endblock %}

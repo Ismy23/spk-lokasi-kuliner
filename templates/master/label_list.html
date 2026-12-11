@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Label{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Label Kelas</h1>
+<div class="row g-4">
+  <div class="col-md-7">
+    <table class="table table-striped bg-white">
+      <thead><tr><th>Urutan</th><th>Nama label</th><th></th></tr></thead>
+      <tbody>
+      {% for l in labels %}
+        <tr><td>{{ l.urutan }}</td><td>{{ l.nama_label }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="?edit={{ l.id_label }}">Edit</a>
+            <form method="post" action="{{ url_for('master.label_hapus', id_label=l.id_label) }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-danger">Hapus</button></form></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="small text-muted">Urutan 1 = kelas terbaik. Peringkat WP dibagi rata ke label sesuai urutan ini.</p>
+  </div>
+  <div class="col-md-5">
+    <form method="post" class="card card-body">
+      <h2 class="h6">{{ 'Edit' if edit else 'Tambah' }} label</h2>
+      <input type="hidden" name="id_label" value="{{ edit.id_label if edit else '' }}">
+      <div class="mb-2"><label class="form-label">Nama label</label>
+        <input name="nama_label" class="form-control" value="{{ edit.nama_label if edit else '' }}" required></div>
+      <div class="mb-3"><label class="form-label">Urutan</label>
+        <input name="urutan" type="number" min="1" class="form-control" value="{{ edit.urutan if edit else '' }}" required></div>
+      <button class="btn btn-primary">Simpan</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

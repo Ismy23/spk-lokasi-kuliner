@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Skala {{ k.kode }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('master.kriteria_list') }}">&larr; Kriteria</a>
+<h1 class="h4 my-3">Skala Penilaian {{ k.kode }} &middot; {{ k.nama_kriteria }}</h1>
+<div class="row g-4">
+  <div class="col-md-7">
+    <table class="table table-striped bg-white">
+      <thead><tr><th>Nilai</th><th>Keterangan</th><th>Batas bawah</th><th>Batas atas</th><th></th></tr></thead>
+      <tbody>
+      {% for s in skala %}
+        <tr><td><b>{{ s.nilai }}</b></td><td>{{ s.keterangan }}</td>
+          <td>{{ '%g' % s.batas_bawah if s.batas_bawah is not none else '-' }}</td>
+          <td>{{ '%g' % s.batas_atas if s.batas_atas is not none else '-' }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="?edit={{ s.id_skala }}">Edit</a>
+            <form method="post" action="{{ url_for('master.skala_hapus', id_skala=s.id_skala) }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-danger">Hapus</button></form></td></tr>
+      {% else %}
+        <tr><td colspan="5" class="text-muted">Belum ada skala.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="small text-muted">Batas bawah/atas opsional, dipakai untuk konversi angka mentah (misalnya jumlah orang lewat) ke skala saat impor CSV.</p>
+  </div>
+  <div class="col-md-5">
+    <form method="post" class="card card-body">
+      <h2 class="h6">{{ 'Edit' if edit else 'Tambah' }} tingkat skala</h2>
+      <input type="hidden" name="id_skala" value="{{ edit.id_skala if edit else '' }}">
+      <div class="mb-2"><label class="form-label">Nilai</label>
+        <input name="nilai" type="number" min="1" class="form-control" value="{{ edit.nilai if edit else '' }}" required></div>
+      <div class="mb-2"><label class="form-label">Keterangan</label>
+        <input name="keterangan" class="form-control" value="{{ edit.keterangan if edit else '' }}" required></div>
+      <div class="row g-2 mb-3">
+        <div class="col"><label class="form-label">Batas bawah</label>
+          <input name="batas_bawah" type="number" step="0.01" class="form-control" value="{{ '%g' % edit.batas_bawah if edit and edit.batas_bawah is not none else '' }}"></div>
+        <div class="col"><label class="form-label">Batas atas</label>
+          <input name="batas_atas" type="number" step="0.01" class="form-control" value="{{ '%g' % edit.batas_atas if edit and edit.batas_atas is not none else '' }}"></div>
+      </div>
+      <button class="btn btn-primary">Simpan</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

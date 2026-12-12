@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Pimpinan{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Dashboard Pimpinan</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Titik lokasi</div><div class="h3 mb-0">{{ jml_lokasi }}</div></div></div>
+  <div class="col-md-3"><div class="card card-body"><div class="text-muted small">Dinilai narasumber</div><div class="h3 mb-0">{{ jml_narasumber }}</div></div></div>
+  <div class="col-md-6"><div class="card card-body"><div class="text-muted small">Model di mode pengguna</div>
+    <div class="h5 mb-0">{% if model %}{{ model.algoritma }} {{ model.rasio_split }} &middot; F1 {{ model.f1_rata|angka(3) }}{% else %}belum ada{% endif %}</div></div></div>
+</div>
+{% if akhir %}
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h5 mb-0">10 lokasi teratas (perhitungan #{{ akhir.id_perhitungan }})</h2>
+    <div>
+      <a class="btn btn-sm btn-outline-success" href="{{ url_for('laporan.excel', id_perhitungan=akhir.id_perhitungan) }}">Ekspor Excel</a>
+      <a class="btn btn-sm btn-outline-danger" href="{{ url_for('laporan.pdf', id_perhitungan=akhir.id_perhitungan) }}">Ekspor PDF</a>
+      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('wp.detail', id_perhitungan=akhir.id_perhitungan) }}">Semua peringkat</a>
+    </div>
+  </div>
+  <p>{% for r in rekap %}<span class="badge bg-secondary me-1">{{ r.nama_label }}: {{ r.n }}</span>{% endfor %}</p>
+  <table class="table table-striped table-sm bg-white">
+    <thead><tr><th>Peringkat</th><th>Kode</th><th>Lokasi</th><th>Vektor V</th><th>Label</th></tr></thead>
+    <tbody>{% for t in top %}<tr><td>{{ t.peringkat }}</td><td>{{ t.kode_lokasi }}</td><td>{{ t.nama_lokasi }}</td>
+      <td>{{ t.nilai_v|angka }}</td><td>{{ t.nama_label }}</td></tr>{% endfor %}</tbody>
+  </table>
+{% else %}
+  <div class="alert alert-info">Belum ada perhitungan WP.</div>
+{% endif %}
+{% endblock %}

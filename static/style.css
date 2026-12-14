@@ -1,0 +1,8 @@
+body { background: #f7f8fa; }
+.table td, .table th { vertical-align: middle; }
+.table-sm td, .table-sm th { font-size: .92rem; }
+.badge-label-1 { background: #198754; }
+.badge-label-2 { background: #0d6efd; }
+.badge-label-3 { background: #dc3545; }
+.foto-thumb { max-width: 90px; max-height: 60px; object-fit: cover; border-radius: 4px; }
+.cm td { text-align: center; min-width: 90px; }

@@ -226,3 +226,4 @@ __marimo__/
 venv/
 uploads/
 *.pkl
+models_ml/

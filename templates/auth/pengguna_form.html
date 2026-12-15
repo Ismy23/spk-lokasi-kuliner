@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Form Pengguna{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{{ 'Edit' if user else 'Tambah' }} Pengguna</h1>
+<form method="post" class="card card-body" style="max-width:520px">
+  <div class="mb-3"><label class="form-label">Nama</label>
+    <input name="nama" class="form-control" value="{{ user.nama if user else '' }}" required></div>
+  <div class="mb-3"><label class="form-label">Username</label>
+    <input name="username" class="form-control" value="{{ user.username if user else '' }}" required></div>
+  <div class="mb-3"><label class="form-label">Peran</label>
+    <select name="id_role" class="form-select" required>
+      {% for r in roles %}
+        <option value="{{ r.id_role }}" {% if user and user.id_role == r.id_role %}selected{% endif %}>{{ r.nama_role }}</option>
+      {% endfor %}
+    </select></div>
+  <div class="mb-3"><label class="form-label">Password {% if user %}(kosongkan jika tidak diganti){% endif %}</label>
+    <input name="password" type="password" class="form-control" {% if not user %}required minlength="6"{% endif %}></div>
+  <div><button class="btn btn-primary">Simpan</button>
+    <a class="btn btn-link" href="{{ url_for('auth.pengguna_list') }}">Batal</a></div>
+</form>
+{% endblock %}

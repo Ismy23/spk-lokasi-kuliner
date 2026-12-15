@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Latih Model{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Latih Model Klasifikasi</h1>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <form method="post" action="{{ url_for('ml.latih') }}" class="card card-body">
+      <p class="small text-muted">Melatih <b>Backpropagation (MLP)</b> dan <b>Decision Tree</b>, masing-masing dengan split
+        <b>70:30</b> dan <b>80:20</b> (total 4 model). Label diambil dari perhitungan WP yang dipilih.</p>
+      <div class="mb-2"><label class="form-label">Perhitungan WP (sumber label)</label>
+        <select name="id_perhitungan" class="form-select" required>
+          {% for p in perhitungan %}<option value="{{ p.id_perhitungan }}">#{{ p.id_perhitungan }} &middot; {{ p.waktu_hitung }}</option>{% endfor %}
+        </select></div>
+      <div class="mb-3"><label class="form-label">random_state</label>
+        <input name="random_state" type="number" class="form-control" value="123" required>
+        <div class="form-text">Bagian individu: isi dengan tiga digit terakhir NIM masing-masing.</div></div>
+      <button class="btn btn-primary" {% if not perhitungan %}disabled{% endif %}>Latih 4 model</button>
+      {% if not perhitungan %}<p class="small text-danger mt-2 mb-0">Jalankan Perhitungan WP terlebih dahulu.</p>{% endif %}
+    </form>
+  </div>
+  <div class="col-lg-8">
+    <table class="table table-striped table-sm bg-white">
+      <thead><tr><th>#</th><th>Algoritma</th><th>Split</th><th>random_state</th><th>Akurasi</th><th>F1 rata-rata</th>
+        <th>Label dari</th><th>Waktu</th><th></th></tr></thead>
+      <tbody>
+      {% for m in models %}
+        <tr><td>{{ m.id_model }}</td><td>{{ m.algoritma }}</td><td>{{ m.rasio_split }}</td><td>{{ m.random_state }}</td>
+          <td>{{ m.akurasi|angka(4) }}</td><td>{{ m.f1_rata|angka(4) }}</td><td>#{{ m.id_perhitungan or '-' }}</td>
+          <td class="small">{{ m.waktu_latih }}</td>
+          <td class="text-nowrap">{% if 'evaluasi' in modul %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('evaluasi.detail', id_model=m.id_model) }}">Evaluasi</a>{% endif %}
+            <form method="post" action="{{ url_for('ml.hapus', id_model=m.id_model) }}" class="d-inline">
+              <button class="btn btn-sm btn-outline-danger">Hapus</button></form></td></tr>
+      {% else %}
+        <tr><td colspan="9" class="text-muted">Belum ada model.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
